@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+    <head><title> Digital converter</title>
+        <style>
+               .c{
+                background-color:rgba(218, 141, 141,0.5);
+                width:500px;
+                height:400px;
+                margin:70px;
+                border:1px solid rgba(218, 141, 141,0.5);
+                border-radius: 10px;
+                padding: 10px;
+                box-shadow:10px 5px 5px rgb(179, 113, 113);
+            }
+            .h{
+                border:1px solid rgb(236,158,158);
+                border-radius: 5px;
+                background-color: rgb(236, 158, 158);
+                color:white;
+                text-align: center;
+            }
+            .w{
+                width:50%;
+                border:white;
+                border-radius:1px;
+            }
+           .r{
+    width:250px;
+    height:50px;
+    border:1px solid white;
+    background-color:white;
+    border-radius:2px;
+    padding:8px;
+}
+        </style>
+    </head>
+    <body>
+<form class="c">
+    <h1 class="h">Digital Converter</h1>
+    <label>From:</label><br>
+ <select class="w" id="from">
+
+ <option value="kilobyte">Kilobyte</option>
+<option value="megabyte">Megabyte</option>
+<option value="gigabyte">Gigabyte</option>
+<option value="terabyte">Terabyte</option>
+
+    </select><br><br>
+
+ <label>To:</label><br>
+
+    <select class="w" id="to">
+
+ <option value="kilobyte">Kilobyte</option>
+<option value="megabyte">Megabyte</option>
+<option value="gigabyte">Gigabyte</option>
+<option value="terabyte">Terabyte</option>
+
+    </select><br><br>
+ <label>Value to convert:</label><br>
+
+ <input type="number"name="number" id="number" class="w"><br><br>
+
+<button type="button" id="convert" onclick="Converter()">Convert</button>
+<br><br>
+ <div class="r" id="result">
+Result:
+</div>
+</form>
+
+<script>
+
+var number = document.getElementById("number");
+var from = document.getElementById("from");
+var to = document.getElementById("to");
+var result = document.getElementById("result");
+
+function Converter()
+{
+    var value = number.value;
+    var fromUnit = from.value;
+    var toUnit = to.value;
+
+    if(fromUnit=="kilobyte" && toUnit=="megabyte")
+    { result.innerHTML="Result: " + value/1024 + " Megabyte";
+    }
+
+    else if(fromUnit=="megabyte" && toUnit=="kilobyte")
+    {
+     result.innerHTML="Result: " + value*1024 + " Kilobyte";
+    }
+
+    else if(fromUnit=="megabyte" && toUnit=="gigabyte")
+    {
+     result.innerHTML="Result: " + value/1024 + " Gigabyte";
+    }
+
+    else if(fromUnit=="gigabyte" && toUnit=="megabyte")
+    { result.innerHTML="Result: " + value*1024 + " Megabyte";
+    }
+
+    else if(fromUnit=="gigabyte" && toUnit=="terabyte")
+    { result.innerHTML="Result: " + value/1024 + " Terabyte";
+    }
+
+    else if(fromUnit=="terabyte" && toUnit=="gigabyte")
+    {
+        result.innerHTML="Result: " + value*1024 + " Gigabyte";
+    }
+
+    else if(fromUnit==toUnit)
+    {
+        result.innerHTML="Result: " + value + " " + toUnit;
+    }
+
+    else
+    {
+        result.innerHTML="Conversion not available";
+    }
+}
+
+</script>
+    </body>
+</html>
